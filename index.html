@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rishita Sen | MERN Stack Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Dark Mode - Background: slate-900, Text: slate-100, Accent: cyan-400, Cards: slate-800 -->
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0f172a; /* slate-900 */
+            color: #f1f5f9; /* slate-100 */
+        }
+        .section-title {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 0.5rem;
+            color: #f1f5f9; /* white text */
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50%;
+            height: 4px;
+            background-color: #22d3ee; /* cyan-400 */
+            border-radius: 2px;
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background-color: #1e293b; /* slate-800 for card background */
+            border: 1px solid #334155; /* subtle border */
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(34, 211, 238, 0.2), 0 4px 6px -4px rgba(34, 211, 238, 0.1); /* Cyan shadow on hover */
+        }
+        #toast-notification {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: bottom 0.5s ease-in-out;
+            z-index: 100;
+        }
+        #toast-notification.show {
+            bottom: 20px;
+        }
+        /* Experience Timeline dot styling for dark mode */
+        .timeline-dot {
+            background-color: #22d3ee; /* cyan-400 */
+            border-radius: 9999px;
+            width: 1.5rem;
+            height: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            left: -0.75rem; /* half of width */
+            top: 0;
+            z-index: 10;
+            
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="bg-slate-900/80 backdrop-blur-lg sticky top-0 z-50 shadow-lg shadow-slate-900/50 border-b border-slate-700">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <a href="#" class="text-2xl font-bold text-cyan-400">Rishita Sen</a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-6">
+                        <a href="#about" class="text-slate-300 hover:text-cyan-400 transition-colors px-3 py-2 rounded-md text-sm font-medium">About</a>
+                        <a href="#skills" class="text-slate-300 hover:text-cyan-400 transition-colors px-3 py-2 rounded-md text-sm font-medium">Skills</a>
+                        <a href="#experience" class="text-slate-300 hover:text-cyan-400 transition-colors px-3 py-2 rounded-md text-sm font-medium">Experience</a>
+                        <a href="#projects" class="text-slate-300 hover:text-cyan-400 transition-colors px-3 py-2 rounded-md text-sm font-medium">Projects</a>
+                        <!-- Resume Button - Using the uploaded resume name -->
+                         <a href="https://drive.google.com/file/d/1YvO5tQPjhzZolZ_W8KOSkF0NJtkPeqqQ/view?usp=sharing" target="_blank" class="bg-cyan-500 text-slate-900 font-semibold px-4 py-1.5 rounded-full hover:bg-cyan-400 transition-colors text-sm">Resume (PDF)</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto py-12">
+        
+        <!-- Hero Section -->
+        <section id="about" class="text-center py-24 px-4 sm:px-6 lg:px-8">
+            <h1 class="text-5xl md:text-7xl font-extrabold text-slate-100 leading-tight">
+                Hi, I'm <span class="text-cyan-400">Rishita Sen</span>
+            </h1>
+            <p class="mt-4 text-xl md:text-2xl text-slate-400 max-w-4xl mx-auto font-light">
+                A passionate MERN Stack Developer focused on building scalable, real-time web applications with a great user experience.
+            </p>
+            <div class="mt-10 flex justify-center items-center gap-x-6">
+                <!-- 'Contact Me' button with correct email -->
+                <a href="mailto:Rishitasen561@gmail.com" class="bg-cyan-500 text-slate-900 font-bold px-8 py-3 rounded-lg hover:bg-cyan-400 transition-colors shadow-lg shadow-cyan-500/30">
+                    Contact Me
+                </a>
+                
+                <!-- Social Icons -->
+                
+                <!-- LinkedIn Link -->
+                <a href="https://www.linkedin.com/in/rishita-sen-65b186252/" target="_blank" class="text-slate-400 hover:text-cyan-400 p-2 transition-colors" title="LinkedIn Profile">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.535-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                </a>
+                
+                <!-- GitHub Link -->
+                <a href="https://github.com/rishita-sen3" target="_blank" class="text-slate-400 hover:text-cyan-400 p-2 transition-colors" title="GitHub Profile">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.418 2.867 8.163 6.845 9.482.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.46-1.11-1.46-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.903.83.097-.643.354-1.088.645-1.338-2.248-.254-4.596-1.11-4.596-4.931 0-1.088.391-1.979 1.029-2.675-.103-.253-.446-1.266.098-2.636 0 0 .84-.27 2.75 1.021a9.58 9.58 0 012.24-.302c.767.008 1.534.12 2.298.302 1.91-1.291 2.75-1.021 2.75-1.021.546 1.37.202 2.383.098 2.636.637.696 1.587 1.029 2.675 0 3.83-2.35 4.673-4.599 4.92.359.31.678.921.678 1.856 0 1.338-.013 2.418-.013 2.746 0 .267.182.576.687.483C21.133 20.179 24 16.434 24 12.017 24 6.484 19.522 2 14 2h-2z" clip-rule="evenodd"/></svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-16 px-4 sm:px-6 lg:px-8">
+            <h2 class="section-title text-3xl font-bold">My Technical Skills</h2>
+            <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
+                
+                <!-- Frontend Card -->
+                <div class="card p-6 rounded-xl">
+                    <h3 class="text-xl font-bold text-cyan-400 mb-4">Frontend</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="bg-cyan-700/30 text-cyan-200 text-sm font-medium px-4 py-1.5 rounded-full border border-cyan-700">React.js</span>
+                        <span class="bg-slate-700 text-slate-300 text-sm font-medium px-4 py-1.5 rounded-full border border-slate-600">JavaScript</span>
+                        <span class="bg-slate-700 text-slate-300 text-sm font-medium px-4 py-1.5 rounded-full border border-slate-600">HTML5</span>
+                        <span class="bg-slate-700 text-slate-300 text-sm font-medium px-4 py-1.5 rounded-full border border-slate-600">CSS3</span>
+                        <span class="bg-slate-700 text-slate-300 text-sm font-medium px-4 py-1.5 rounded-full border border-slate-600">Tailwind CSS</span>
+                        <span class="bg-slate-700 text-slate-300 text-sm font-medium px-4 py-1.5 rounded-full border border-slate-600">Bootstrap</span>
+                    </div>
+                </div>
+
+                <!-- Backend Card -->
+                <div class="card p-6 rounded-xl">
+                    <h3 class="text-xl font-bold text-cyan-400 mb-4">Backend</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="bg-green-700/30 text-green-200 text-sm font-medium px-4 py-1.5 rounded-full border border-green-700">Node.js</span>
+                        <span class="bg-green-700/30 text-green-200 text-sm font-medium px-4 py-1.5 rounded-full border border-green-700">Express.js</span>
+                        <span class="bg-slate-700 text-slate-300 text-sm font-medium px-4 py-1.5 rounded-full border border-slate-600">Python</span>
+                        <span class="bg-red-700/30 text-red-200 text-sm font-medium px-4 py-1.5 rounded-full border border-red-700">Java</span>
+                        <span class="bg-slate-700 text-slate-300 text-sm font-medium px-4 py-1.5 rounded-full border border-slate-600">Flask</span>
+                        <span class="bg-slate-700 text-slate-300 text-sm font-medium px-4 py-1.5 rounded-full border border-slate-600">Spring Boot</span>
+                    </div>
+                </div>
+
+                <!-- Databases Card -->
+                <div class="card p-6 rounded-xl">
+                    <h3 class="text-xl font-bold text-cyan-400 mb-4">Databases</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="bg-yellow-700/30 text-yellow-200 text-sm font-medium px-4 py-1.5 rounded-full border border-yellow-700">MongoDB</span>
+                        <span class="bg-slate-700 text-slate-300 text-sm font-medium px-4 py-1.5 rounded-full border border-slate-600">SQL</span>
+                        <span class="bg-slate-700 text-slate-300 text-sm font-medium px-4 py-1.5 rounded-full border border-slate-600">SQLite</span>
+                        <span class="bg-red-700/30 text-red-200 text-sm font-medium px-4 py-1.5 rounded-full border border-red-700">Redis</span>
+                    </div>
+                </div>
+                
+                <!-- Data Science & ML Card -->
+                <div class="card p-6 rounded-xl">
+                    <h3 class="text-xl font-bold text-cyan-400 mb-4">Data Science & ML</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="bg-purple-700/30 text-purple-200 text-sm font-medium px-4 py-1.5 rounded-full border border-purple-700">NumPy</span>
+                        <span class="bg-purple-700/30 text-purple-200 text-sm font-medium px-4 py-1.5 rounded-full border border-purple-700">Pandas</span>
+                        <span class="bg-purple-700/30 text-purple-200 text-sm font-medium px-4 py-1.5 rounded-full border border-purple-700">Scikit-learn</span>
+                        <span class="bg-purple-700/30 text-purple-200 text-sm font-medium px-4 py-1.5 rounded-full border border-purple-700">TensorFlow</span>
+                        <span class="bg-purple-700/30 text-purple-200 text-sm font-medium px-4 py-1.5 rounded-full border border-purple-700">PyTorch</span>
+                    </div>
+                </div>
+
+                <!-- Tools & Concepts Card -->
+                <div class="card p-6 rounded-xl">
+                    <h3 class="text-xl font-bold text-cyan-400 mb-4">Tools & Concepts</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="bg-slate-700 text-slate-300 text-sm font-medium px-4 py-1.5 rounded-full border border-slate-600">Git & GitHub</span>
+                        <span class="bg-slate-700 text-slate-300 text-sm font-medium px-4 py-1.5 rounded-full border border-slate-600">REST APIs</span>
+                        <span class="bg-red-700/30 text-red-200 text-sm font-medium px-4 py-1.5 rounded-full border border-red-700">DSA/Algorithms</span>
+                        <span class="bg-slate-700 text-slate-300 text-sm font-medium px-4 py-1.5 rounded-full border border-slate-600">Agile</span>
+                        <span class="bg-slate-700 text-slate-300 text-sm font-medium px-4 py-1.5 rounded-full border border-slate-600">OOP</span>
+                        <span class="bg-slate-700 text-slate-300 text-sm font-medium px-4 py-1.5 rounded-full border border-slate-600">AWS</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="py-16 px-4 sm:px-6 lg:px-8">
+            <h2 class="section-title text-3xl font-bold">Work Experience</h2>
+            <div class="mt-10 relative border-l-2 border-slate-700 space-y-16 ml-3">
+                
+                <!-- Experience 1: Full Stack Internship -->
+                <div class="pl-8 relative">
+                    <span class="timeline-dot absolute -left-3 flex items-center justify-center w-6 h-6 bg-cyan-400 rounded-full ring-8 ring-slate-900">
+                        <svg class="w-3 h-3 text-slate-900" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path></svg>
+                    </span>
+                    <div class="card p-6 rounded-xl">
+                        <div class="flex justify-between items-start flex-col sm:flex-row">
+                            <h3 class="text-xl font-bold text-slate-100">Full Stack Development Internship</h3>
+                            <time class="text-sm font-medium text-cyan-400 mt-1 sm:mt-0">Mar 2025 - Sep 2025</time> 
+                        </div>
+                        <!-- Skybrisk Certificate Link -->
+                        <a href="https://drive.google.com/file/d/1Rv5SjQ7ofJ15CTM6_sRqU9w-gYbC5h3D/view?usp=sharing" target="_blank" class="text-cyan-500 hover:text-cyan-400 hover:underline transition-colors block mt-1">The Skybrisk (View Certificate)</a>
+                        <p class="mt-3 text-slate-400">Collaborated in a remote, Agile team to develop and deploy full-stack web applications using **React**, **Node.js**, and **MongoDB**, gaining hands-on experience in the complete development lifecycle.</p>
+                    </div>
+                </div>
+
+                <!-- Experience 2: AI Internship -->
+                <div class="pl-8 relative">
+                    <span class="timeline-dot absolute -left-3 flex items-center justify-center w-6 h-6 bg-cyan-400 rounded-full ring-8 ring-slate-900">
+                        <svg class="w-3 h-3 text-slate-900" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                    </span>
+                    <div class="card p-6 rounded-xl">
+                        <div class="flex justify-between items-start flex-col sm:flex-row">
+                            <h3 class="text-xl font-bold text-slate-100">AI Internship</h3>
+                            <time class="text-sm font-medium text-cyan-400 mt-1 sm:mt-0">Apr 2025 - Jun 2025</time>
+                        </div>
+                        <!-- Agnirva Certificate Link -->
+                        <a href="https://drive.google.com/file/d/1hUPkaiEf84wy4sPJP30SGeoysv15iI31/view?usp=sharing" target="_blank" class="text-cyan-500 hover:text-cyan-400 hover:underline transition-colors block mt-1">Agnirva (ISRO-registered) (View Certificate)</a>
+                        <p class="mt-3 text-slate-400">Completed an 8-week internship focused on AI tools like **ChatGPT** and **Google Gemini**. Gained practical experience in prompt engineering and AI-driven problem-solving for coding and content creation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section (Updated for 6 items) -->
+        <section id="projects" class="py-16 px-4 sm:px-6 lg:px-8">
+            <h2 class="section-title text-3xl font-bold">Featured Projects</h2>
+            <!-- Changed to 3-column layout on desktop to accommodate 6 items nicely -->
+            <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Project 1: Real-Time Chat Application -->
+                <div class="card rounded-xl overflow-hidden p-6">
+                    <h3 class="text-2xl font-bold text-cyan-400">Real-Time Chat & Collaboration</h3>
+                    <p class="mt-3 text-slate-400">A full-stack MERN application with real-time messaging (**Socket.IO**), AI integration (**Gemini**), and shared code editing capabilities for collaborative development.</p>
+                    <div class="mt-5 flex flex-wrap gap-2">
+                        <span class="bg-cyan-700/30 text-cyan-200 text-xs font-semibold px-3 py-1 rounded-full">React</span>
+                        <span class="bg-green-700/30 text-green-200 text-xs font-semibold px-3 py-1 rounded-full">Node.js</span>
+                        <span class="bg-yellow-700/30 text-yellow-200 text-xs font-semibold px-3 py-1 rounded-full">Socket.IO</span>
+                        <span class="bg-purple-700/30 text-purple-200 text-xs font-semibold px-3 py-1 rounded-full">AI (Gemini)</span>
+                    </div>
+                    <div class="mt-6">
+                        <a href="https://github.com/rishita-sen3/Real-Time-ChatApplication" target="_blank" class="text-cyan-500 font-semibold hover:text-cyan-400 hover:underline transition-colors">View Code &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Project 2: WanderLust (Travel App) -->
+                <div class="card rounded-xl overflow-hidden p-6">
+                    <h3 class="text-2xl font-bold text-cyan-400">WanderLust (MERN Travel App)</h3>
+                    <p class="mt-3 text-slate-400">An Airbnb-like platform built on the **MERN stack** where users can browse, create, and review travel listings, demonstrating full CRUD functionality with responsive UI.</p>
+                    <div class="mt-5 flex flex-wrap gap-2">
+                         <span class="bg-cyan-700/30 text-cyan-200 text-xs font-semibold px-3 py-1 rounded-full">React</span>
+                        <span class="bg-green-700/30 text-green-200 text-xs font-semibold px-3 py-1 rounded-full">Node.js</span>
+                        <span class="bg-yellow-700/30 text-yellow-200 text-xs font-semibold px-3 py-1 rounded-full">MongoDB</span>
+                        <span class="bg-slate-700 text-slate-300 text-xs font-semibold px-3 py-1 rounded-full">Tailwind CSS</span>
+                    </div>
+                      <div class="mt-6">
+                        <a href="https://github.com/rishita-sen3/WanderLust" target="_blank" class="text-cyan-500 font-semibold hover:text-cyan-400 hover:underline transition-colors">View Code &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Project 3: Bus Booking System -->
+                <div class="card rounded-xl overflow-hidden p-6">
+                    <h3 class="text-2xl font-bold text-cyan-400">Bus Booking System</h3>
+                    <p class="mt-3 text-slate-400">A desktop GUI application using **Python (Tkinter)** for secure ticket booking, managing bus details and user information in a local **SQLite3** database.</p>
+                    <div class="mt-5 flex flex-wrap gap-2">
+                         <span class="bg-blue-700/30 text-blue-200 text-xs font-semibold px-3 py-1 rounded-full">Python</span>
+                        <span class="bg-blue-700/30 text-blue-200 text-xs font-semibold px-3 py-1 rounded-full">Tkinter (GUI)</span>
+                        <span class="bg-yellow-700/30 text-yellow-200 text-xs font-semibold px-3 py-1 rounded-full">SQLite3</span>
+                    </div>
+                      <div class="mt-6">
+                        <a href="https://github.com/rishita-sen3/Bus-Booking-System" target="_blank" class="text-cyan-500 font-semibold hover:text-cyan-400 hover:underline transition-colors">View Code &rarr;</a>
+                    </div>
+                </div>
+                
+                <!-- Project 4: AI Health Recommender -->
+                <div class="card rounded-xl overflow-hidden p-6">
+                    <h3 class="text-2xl font-bold text-cyan-400">AI Health Recommender</h3>
+                    <p class="mt-3 text-slate-400">A medical recommendation system leveraging **Machine Learning** models to predict potential diseases from symptoms and provide tailored health suggestions via a **Flask** web interface.</p>
+                    <div class="mt-5 flex flex-wrap gap-2">
+                         <span class="bg-purple-700/30 text-purple-200 text-xs font-semibold px-3 py-1 rounded-full">Machine Learning</span>
+                        <span class="bg-blue-700/30 text-blue-200 text-xs font-semibold px-3 py-1 rounded-full">Python</span>
+                        <span class="bg-slate-700 text-slate-300 text-xs font-semibold px-3 py-1 rounded-full">Flask</span>
+                        <span class="bg-purple-700/30 text-purple-200 text-xs font-semibold px-3 py-1 rounded-full">Scikit-learn</span>
+                    </div>
+                      <div class="mt-6">
+                        <a href="https://github.com/rishita-sen3/personalized-health-recommender" target="_blank" class="text-cyan-500 font-semibold hover:text-cyan-400 hover:underline transition-colors">View Code &rarr;</a>
+                    </div>
+                </div>
+                
+                <!-- Project 5: Delhi Metro Rail App (DSA) -->
+                <div class="card rounded-xl overflow-hidden p-6">
+                    <h3 class="text-2xl font-bold text-cyan-400">Delhi Metro Rail App (DSA)</h3>
+                    <p class="mt-3 text-slate-400">A console-based route planner that computes the **shortest path**, total distance, and estimated fare between stations using **Dijkstra's Algorithm** and **Graph data structures** in **Java**.</p>
+                    <div class="mt-5 flex flex-wrap gap-2">
+                         <span class="bg-red-700/30 text-red-200 text-xs font-semibold px-3 py-1 rounded-full">Java</span>
+                        <span class="bg-red-700/30 text-red-200 text-xs font-semibold px-3 py-1 rounded-full">Dijkstra's Algorithm</span>
+                        <span class="bg-red-700/30 text-red-200 text-xs font-semibold px-3 py-1 rounded-full">Graph/Heap DSA</span>
+                    </div>
+                      <div class="mt-6">
+                        <a href="https://github.com/rishita-sen3/THE-METRO-APP" target="_blank" class="text-cyan-500 font-semibold hover:text-cyan-400 hover:underline transition-colors">View Code &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Project 6: Car Rental System (New) -->
+                <div class="card rounded-xl overflow-hidden p-6">
+                    <h3 class="text-2xl font-bold text-cyan-400">Car Rental System (Java GUI)</h3>
+                    <p class="mt-3 text-slate-400">A desktop GUI application that simulates a real-world car rental experience, demonstrating **Object-Oriented Programming (OOP)** principles and event-driven logic in **Java**.</p>
+                    <div class="mt-5 flex flex-wrap gap-2">
+                         <span class="bg-red-700/30 text-red-200 text-xs font-semibold px-3 py-1 rounded-full">Java</span>
+                        <span class="bg-red-700/30 text-red-200 text-xs font-semibold px-3 py-1 rounded-full">GUI</span>
+                        <span class="bg-red-700/30 text-red-200 text-xs font-semibold px-3 py-1 rounded-full">OOP</span>
+                    </div>
+                      <div class="mt-6">
+                        <a href="https://github.com/rishita-sen3/Car-Rental-System" target="_blank" class="text-cyan-500 font-semibold hover:text-cyan-400 hover:underline transition-colors">View Code &rarr;</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-slate-400 border-t border-slate-700">
+        <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 text-center">
+            <p class="mb-3">&copy; 2025 Rishita Sen. All rights reserved.</p>
+             <div class="flex justify-center items-center gap-x-4 text-slate-300">
+                 <!-- The copy functions remain intact for easy access -->
+                 <a href="mailto:Rishitasen561@gmail.com" class="hover:text-cyan-400 transition-colors">Rishitasen561@gmail.com</a>
+                 <span class="text-slate-500">&bull;</span>
+                 <a href="#" onclick="copyToClipboard('', 'Phone copied!')" class="hover:text-cyan-400 cursor-pointer transition-colors"></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast-notification" class="bg-green-600 text-white font-bold py-2 px-4 rounded-lg shadow-xl">
+        <p id="toast-message"></p>
+    </div>
+
+    <script>
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if (this.getAttribute('href').length > 1) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Copy to Clipboard with Toast Notification
+        function copyToClipboard(text, message) {
+            // Using modern Clipboard API with fallback, though execCommand is safer in iFrames
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(message);
+            } catch (err) {
+                console.error('Failed to copy text using execCommand: ', err);
+                showToast('Copy failed. Check console for details.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const toastMessage = document.getElementById('toast-message');
+            
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
